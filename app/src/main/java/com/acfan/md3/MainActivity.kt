@@ -81,7 +81,21 @@ private fun AcFanApp() {
             item {
                 Text("今天想看什么？", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(10.dp))
-                OutlinedTextField(value = search, onValueChange = { search = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, leadingIcon = { Icon(Icons.Default.Search, null) }, trailingIcon = { if (search.isNotBlank()) IconButton(onClick = { load("search/keyWord", mapOf("keyword" to search)); }) { Icon(Icons.Default.ArrowForward, null) } } }, placeholder = { Text("搜索视频、漫画或作者") })
+                OutlinedTextField(
+                    value = search,
+                    onValueChange = { search = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    leadingIcon = { Icon(Icons.Default.Search, null) },
+                    trailingIcon = {
+                        if (search.isNotBlank()) {
+                            IconButton(onClick = { load("search/keyWord", mapOf("keyword" to search)) }) {
+                                Icon(Icons.Default.ArrowForward, null)
+                            }
+                        }
+                    },
+                    placeholder = { Text("搜索视频、漫画或作者") }
+                )
             }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

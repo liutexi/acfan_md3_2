@@ -11,7 +11,7 @@ class AcFanApi {
     @Volatile var baseUrl = "https://acFGKFw9.ailbf9c3.work"
 
     fun get(path: String, params: Map<String, String> = emptyMap(), callback: (Result<JsonObject>) -> Unit) {
-        val query = if (params.isEmpty()) "" else "?" + params.entries.joinToString("&") { "\${it.key}=\${java.net.URLEncoder.encode(it.value, "UTF-8")}" }
+        val query = if (params.isEmpty()) "" else "?" + params.entries.joinToString("&") { "${it.key}=${java.net.URLEncoder.encode(it.value, "UTF-8")}" }
         val url = baseUrl.trimEnd('/') + "/api/" + path + query
         val req = Request.Builder().url(url).header("Accept", "application/json").get().build()
         client.newCall(req).enqueue(object : Callback {
