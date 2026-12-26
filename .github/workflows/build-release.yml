@@ -43,7 +43,8 @@ jobs:
       - name: Build Debug APK
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug --no-daemon --stacktrace --info > build.log 2>&1 || { grep -E 'Failed to get resource|Could not GET|Could not HEAD|What went wrong|Plugin \[|Caused by|Error|error:' build.log | tail -60; tail -40 build.log; exit 1; }
+          tail -20 build.log
 
       - name: Resolve release info
         id: meta
