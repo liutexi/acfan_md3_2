@@ -1,4 +1,4 @@
-name: Build APK & Publish Release
+name: Build Release APK & Publish GitHub Release
 
 on:
   push:
@@ -40,10 +40,10 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Debug APK
+      - name: Build Release APK
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace --info > build.log 2>&1 || { grep -E 'Failed to get resource|Could not GET|Could not HEAD|What went wrong|Plugin \[|Caused by|Error|error:' build.log | tail -60; tail -40 build.log; exit 1; }
+          ./gradlew assembleRelease --no-daemon --stacktrace --info > build.log 2>&1 || { grep -E 'Failed to get resource|Could not GET|Could not HEAD|What went wrong|Plugin \[|Caused by|Error|error:' build.log | tail -60; tail -40 build.log; exit 1; }
           tail -20 build.log
 
       - name: Resolve release info
@@ -55,9 +55,9 @@ jobs:
             TAG="v0.1.0-build${{ github.run_number }}"
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "apk=AcFan-MD3-$TAG.apk" >> "$GITHUB_OUTPUT"
+          echo "apk=AcFan-MD3-$TAG-release.apk" >> "$GITHUB_OUTPUT"
           mkdir -p artifacts
-          cp app/build/outputs/apk/debug/app-debug.apk "artifacts/AcFan-MD3-$TAG.apk"
+          cp app/build/outputs/apk/release/app-release.apk "artifacts/AcFan-MD3-$TAG-release.apk"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2

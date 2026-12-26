@@ -6,6 +6,12 @@ plugins {
 android { namespace = "com.acfan.md3"; compileSdk = 35
     defaultConfig { applicationId = "com.acfan.md3"; minSdk = 24; targetSdk = 35; versionCode = 1; versionName = "0.1.0" }
     buildFeatures { compose = true }
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
 dependencies {
